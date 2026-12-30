@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>PrinceAlainBrouSavoir — Comprendre, analyser, réussir</title>
+<style>
+:root{--navy:#102a43;--blue:#176b87;--teal:#168b83;--gold:#e3ad45;--paper:#f4f7fa;--ink:#1d2935;--muted:#617386;--line:#dce5ec;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#176b87 68%,#168b83);color:#fff;padding:22px max(5vw,20px) 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.4px;font-size:1.15rem}.brand span{color:#f6cf76}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#eaf5fa;text-decoration:none;padding:7px 10px;border-radius:9px;font-size:.9rem}nav a:hover{background:#ffffff20}
+.hero{max-width:1100px;margin:45px auto 12px}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:#f6cf76;font-weight:800;font-size:.76rem}.hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;margin:12px 0;max-width:850px}.hero p{max-width:760px;color:#e4f0f5;font-size:1.08rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--gold);color:#172b3a;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:#ffffff18;color:#fff;border:1px solid #ffffff55}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.notice{background:#fff8e8;border:1px solid #f1d99c;border-radius:12px;padding:13px 16px;color:#684d16;font-size:.92rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:34px 0 14px}.section-head h2{margin:0;color:var(--navy);font-size:1.65rem}.section-head p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #102a4309}.card h3{margin:7px 0;color:var(--navy);line-height:1.3}.card p{color:#536577;margin:8px 0}.tag{display:inline-block;border-radius:999px;background:#e8f2f7;color:#14516a;font-size:.75rem;font-weight:800;padding:4px 9px;margin:2px 4px 2px 0}.tag.pecos{background:#e5f5f0;color:#146456}.tag.sog{background:#fdf1d9;color:#76500d}.meta{font-size:.82rem;color:#718293}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px}.filters input,.filters select{border:1px solid var(--line);border-radius:10px;padding:11px;background:white;font:inherit;min-width:180px}
+.topic{margin:18px 0;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.topic summary{cursor:pointer;padding:18px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}.topic summary::-webkit-details-marker{display:none}.topic summary h3{margin:0;color:var(--navy)}.topic summary .meta{white-space:nowrap}.topic-body{padding:0 20px 22px;border-top:1px solid var(--line)}
+.topic-body h4{color:var(--blue);margin:20px 0 6px}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.argument{background:#f7fafc;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px}.argument.anti{border-color:#c16b4d}.argument.synth{border-color:var(--teal)}.argument h5{margin:0 0 6px;color:var(--navy);font-size:1rem}.argument p{margin:0;color:#435465}
+.sources a{color:#126b8a;text-decoration:none}.sources a:hover{text-decoration:underline}.method{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}.method h3{margin:0 0 8px;color:var(--navy)}.method ol,.method ul{padding-left:22px}.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;color:var(--navy);font-weight:700}.pill.active{background:var(--navy);color:#fff}
+footer{background:#102a43;color:#d9e8ef;padding:28px 20px;margin-top:45px}footer .inner{max-width:1120px;margin:auto}footer a{color:#f6cf76}
+.small{font-size:.88rem;color:var(--muted)}.hide{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.two{grid-template-columns:1fr}.hero{margin-top:30px}.topic summary{align-items:flex-start;flex-direction:column}}
+@media print{header nav,.actions,.filters,.btn,footer{display:none!important}body{background:#fff}.topic{break-inside:avoid}.topic:not([open]) .topic-body{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">PRINCE<span>ALAIN</span>BROUSAVOIR</div>
+  <nav><a href="#actualites">Actualités</a><a href="#methodes">Méthodologie</a><a href="#entrainement">S'entraîner</a><a href="#sources">Sources</a></nav>
+ </div>
+ <div class="hero">
+  <div class="eyebrow">Culture générale • SOG • PECOS • Concours administratifs</div>
+  <h1>Comprendre l’actualité.<br>Construire une pensée solide.</h1>
+  <p>Une plateforme de méthode et d’analyse pour transformer les faits contemporains en arguments structurés, nuancés et utiles à la dissertation.</p>
+  <div class="actions"><a class="btn" href="#actualites">Explorer les analyses</a><a class="btn alt" href="#methodes">Voir la méthode</a></div>
+ </div>
+</header>
+<main>
+ <div class="notice"><strong>Édition de lancement — 30 décembre 2026.</strong> Les sujets ci-dessous sont des dossiers pédagogiques construits à partir d'informations publiées et de sources identifiées. Vérifiez les données les plus récentes avant toute composition : cette version statique ne se met pas à jour toute seule.</div>
+
+ <section id="actualites">
+  <div class="section-head"><div><h2>Les dossiers d’actualité</h2><p>Des faits, des enjeux, des arguments et des pistes de dépassement.</p></div><span class="meta" id="count"></span></div>
+  <div class="filters">
+   <input id="search" type="search" placeholder="Rechercher un thème, un mot-clé…">
+   <select id="discipline"><option value="all">Toutes les matières</option><option value="SOG">SOG</option><option value="PECOS">PECOS</option></select>
+   <select id="region"><option value="all">Toutes les zones</option><option value="Côte d’Ivoire">Côte d’Ivoire</option><option value="Afrique">Afrique</option><option value="Monde">Monde</option></select>
+  </div>
+  <div id="topics"></div>
+ </section>
+
+ <section id="methodes">
+  <div class="section-head"><div><h2>La méthodologie à maîtriser</h2><p>Les méthodes sont distinguées selon les exigences des supports ENA fournis.</p></div></div>
+  <div class="two">
+   <div class="method">
+    <span class="tag sog">SOG — Support ENA 2027</span>
+    <h3>Construire une réflexion générale</h3>
+    <p>Le SOG évalue la culture générale, l'aptitude verbale et la capacité à exprimer avec logique et clarté une position sur un problème de société ou contemporain.</p>
+    <ol>
+     <li><b>Analyser le sujet :</b> distinguer les informations de la consigne, expliquer les mots-clés et repérer les unités de signification.</li>
+     <li><b>Reformuler :</b> restituer fidèlement l'idée du sujet.</li>
+     <li><b>Problématiser :</b> dégager le problème central et l'enjeu.</li>
+     <li><b>Rechercher les idées :</b> mobiliser culture, actualité, exemples concrets et citations pertinentes.</li>
+     <li><b>Établir le plan détaillé :</b> organiser les idées et leurs illustrations.</li>
+     <li><b>Rédiger :</b> introduction, développement cohérent, transitions et conclusion.</li>
+    </ol>
+    <h4>Plans SOG à choisir selon la consigne</h4>
+    <ul>
+     <li><b>Dialectique :</b> thèse, antithèse, synthèse — pour une opinion à discuter.</li>
+     <li><b>Inventaire :</b> examiner successivement les aspects demandés — par exemple justifier ou présenter avantages et profits.</li>
+     <li><b>Commentaire et discussion :</b> expliquer les idées de l'énoncé puis en discuter les limites.</li>
+     <li><b>Étude d'une notion :</b> explication objective puis examen des conceptions et valeurs liées à la notion.</li>
+     <li><b>Confrontation de notions :</b> convergences, divergences et dépassement.</li>
+     <li><b>Causes, conséquences, solutions :</b> lorsque la consigne et le sujet appellent ce traitement.</li>
+    </ul>
+    <p class="small">Le support SOG présente l'introduction en quatre éléments : perspective générale, énoncé/reformulation, problématique et annonce du plan. Le développement doit être argumenté, illustré et cohérent.</p>
+   </div>
+   <div class="method">
+    <span class="tag pecos">PECOS — Support ENA 2026</span>
+    <h3>Raisonner sur un problème économique et social</h3>
+    <p>La dissertation PECOS vise une analyse rigoureuse des articulations d'un problème socio-économique, avec neutralité, connaissances fiables et attention aux faits établis.</p>
+    <ol>
+     <li><b>Lire précisément :</b> respecter le libellé, les termes, les limites temporelles et géographiques.</li>
+     <li><b>Cerner le problème :</b> explorer le champ conceptuel sans réduire ni élargir abusivement le sujet.</li>
+     <li><b>Mobiliser les connaissances :</b> concepts, théories utiles et données empiriques.</li>
+     <li><b>Confronter :</b> comparer les approches et les faits, repérer les interactions et corrélations.</li>
+     <li><b>Diagnostiquer :</b> établir causes, mécanismes, conséquences et limites des politiques.</li>
+     <li><b>Proposer :</b> formuler des solutions réalistes, cohérentes et hiérarchisées.</li>
+    </ol>
+    <h4>Plans PECOS possibles</h4>
+    <ul>
+     <li><b>Sujet analytique :</b> causes / conséquences / solutions ; ou contenu / points forts / points faibles pour une politique.</li>
+     <li><b>Sujet de discussion :</b> thèse / antithèse / synthèse si une controverse est réellement posée ; parfois deux parties nuancées.</li>
+     <li><b>Sujet comparatif :</b> convergences / divergences, ou différences / similitudes.</li>
+    </ul>
+    <p class="small">Le support recommande des faits empiriques fiables et une argumentation démonstrative. Il déconseille la récitation, les catalogues de connaissances et les développements mathématiques ou graphiques inutiles.</p>
+   </div>
+  </div>
+  <div class="method">
+   <h3>La règle commune : un argument doit être démontré</h3>
+   <div class="columns">
+    <div class="argument"><h5>Idée</h5><p>Formuler une proposition précise qui répond à la problématique.</p></div>
+    <div class="argument"><h5>Explication</h5><p>Montrer le mécanisme : pourquoi et comment cette idée est-elle vraie ?</p></div>
+    <div class="argument"><h5>Preuve / illustration</h5><p>Apporter un fait vérifiable, un exemple situé ou une donnée datée.</p></div>
+    <div class="argument synth"><h5>Lien avec le sujet</h5><p>Expliquer explicitement en quoi l'argument fait avancer la démonstration.</p></div>
+   </div>
+  </div>
+ </section>
+
+
+ <section id="assistant-ia">
+  <div class="section-head"><div><h2>Assistant IA — traitement méthodologique</h2><p>Prépare un sujet ou fais analyser un dossier d'actualité selon les exigences de la matière.</p></div><span class="tag">Connexion Internet requise</span></div>
+  <div class="method">
+   <div class="two">
+    <div>
+     <label for="aiSubject"><b>Sujet à traiter</b></label>
+     <textarea id="aiSubject" rows="4" placeholder="Saisis ici le sujet exact de dissertation…" style="width:100%;padding:12px;border:1px solid #dce5ec;border-radius:9px;font:inherit"></textarea>
+    </div>
+    <div>
+     <label for="aiDiscipline"><b>Matière</b></label>
+     <select id="aiDiscipline" style="display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #dce5ec;border-radius:9px">
+      <option value="SOG">SOG — Sujet d'ordre général</option>
+      <option value="PECOS">PECOS — Problèmes économiques et sociaux</option>
+     </select>
+     <label for="aiRegion"><b>Champ géographique</b></label>
+     <select id="aiRegion" style="display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #dce5ec;border-radius:9px">
+      <option>Côte d’Ivoire</option><option>Afrique</option><option>Monde</option><option>Comparaison internationale</option>
+     </select>
+     <label for="aiDepth"><b>Niveau de traitement</b></label>
+     <select id="aiDepth" style="display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #dce5ec;border-radius:9px">
+      <option>Approfondi — préparation concours ENA</option><option>Initiation — explications pédagogiques</option><option>Expert — analyse approfondie et nuancée</option>
+     </select>
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn" id="generateAI">Préparer le traitement IA</button>
+    <button class="btn" style="background:#e8eef3" id="copyAI" disabled>Copier les instructions</button>
+    <a class="btn alt" style="background:#102a43;color:white" href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ChatGPT</a>
+   </div>
+   <div id="aiStatus" class="small" aria-live="polite">Le bouton prépare une consigne complète à transmettre à l'assistant IA. Pour une véritable IA intégrée directement au site, il faudra ensuite connecter un service IA sécurisé côté serveur.</div>
+   <textarea id="aiPrompt" rows="12" readonly placeholder="Les instructions de traitement apparaîtront ici…" style="width:100%;margin-top:12px;padding:12px;border:1px solid #dce5ec;border-radius:9px;font: .9rem/1.5 ui-monospace,monospace"></textarea>
+  </div>
+ </section>
+
+ <section id="entrainement">
+  <div class="section-head"><div><h2>Atelier d'entraînement</h2><p>Choisis une question et prépare ton propre raisonnement avant de consulter le corrigé.</p></div></div>
+  <div class="method">
+   <label for="exercise"><b>Sujet d'entraînement</b></label>
+   <select id="exercise" style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #dce5ec;border-radius:9px">
+    <option value="cacao">SOG : « La protection de l'environnement est-elle compatible avec le développement économique ? »</option>
+    <option value="emploi">PECOS : « L'investissement privé suffit-il à résoudre le chômage des jeunes ? »</option>
+    <option value="ia">SOG : « Le progrès de l'intelligence artificielle constitue-t-il nécessairement un progrès pour l'humanité ? »</option>
+   </select>
+   <textarea id="draft" rows="5" placeholder="Rédige ici ta problématique, tes arguments ou ton plan…" style="width:100%;padding:12px;border:1px solid #dce5ec;border-radius:9px;font:inherit"></textarea>
+   <div class="actions"><button class="btn" id="showGuide">Afficher la piste de correction</button><button class="btn" style="background:#e8eef3" onclick="window.print()">Imprimer la page</button></div>
+   <div id="guide" class="method hide" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section id="sources">
+  <div class="section-head"><div><h2>Sources et rigueur documentaire</h2><p>Les données sont datées et doivent être recoupées avant usage dans une copie.</p></div></div>
+  <div class="card sources">
+   <ul>
+    <li><a href="https://news.abidjan.net/chiffres-cles/2-economie/3847-le-senat-ivoirien-a-adopte-a-lunanimite" target="_blank" rel="noopener">Budget ivoirien 2027 — adoption au Sénat, 10 décembre 2026</a>.</li>
+    <li><a href="https://www.gouv.ci/publications/conseils-des-ministres/3415" target="_blank" rel="noopener">Gouvernement de Côte d'Ivoire — hypothèses et orientations du budget 2027</a>.</li>
+    <li><a href="https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261214200832_789b4243e3277653.pdf" target="_blank" rel="noopener">ANStat — Bulletin trimestriel du marché du travail, T3 2026</a>.</li>
+    <li><a href="https://www.plan.gouv.ci/actualite/communique-de-presse-1066" target="_blank" rel="noopener">Ministère du Plan — priorités du PND 2026-2030 et budget 2027</a>.</li>
+    <li><a href="https://www.banquemondiale.org/fr/news/press-release/2026/10/06/economic-growth-in-sub-saharan-africa-gains-momentum-despite-global-uncertainty" target="_blank" rel="noopener">Banque mondiale — perspectives économiques Afrique subsaharienne, 6 octobre 2026</a>.</li>
+    <li><a href="https://unctad.org/fr/publication/global-trade-update-december-2026" target="_blank" rel="noopener">CNUCED — Mise à jour sur le commerce mondial, décembre 2026</a>.</li>
+    <li><a href="https://www.iea.org/reports/world-energy-outlook-2026/executive-summary?language=fr" target="_blank" rel="noopener">AIE — World Energy Outlook 2026, résumé</a>.</li>
+    <li><a href="https://www.oecd.org/fr/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html" target="_blank" rel="noopener">OCDE — Perspectives économiques, 4 décembre 2026</a>.</li>
+    <li><a href="https://op2a.org/actualites/veille-economique-n17-edition-du-vendredi-4-decembre-2026" target="_blank" rel="noopener">OP2A — Veille économique Afrique, 4 décembre 2026</a>.</li>
+    <li><a href="https://www.presidence.ci/communiques-ministres/communique-du-conseil-des-ministres-du-mercredi-16-decembre-2026/" target="_blank" rel="noopener">Présidence de la République — Conseil des ministres du 16 décembre 2026</a>.</li>
+   </ul>
+   <p class="small"><b>Supports méthodologiques :</b> « Sujet d'ordre général », ENA 2027 (document fourni) et « Problèmes économiques et sociaux », ENA 2026 (document fourni). Les dossiers de ce site sont des propositions pédagogiques originales et non des corrigés officiels de l'ENA.</p>
+  </div>
+ </section>
+</main>
+<footer><div class="inner"><b>PRINCEALAINBROUSAVOIR</b><p>La connaissance n'est utile que lorsqu'elle devient compréhension, jugement et action.</p><p class="small" style="color:#b8ccd8">Version de démonstration autonome — fonctionnement hors ligne après téléchargement. Les liens sources nécessitent Internet.</p></div></footer>
+
+<script>
+const data = [
+{
+ id:"cacao",title:"Cacao ivoirien : revenu des producteurs, climat et exigences de durabilité",region:"Côte d’Ivoire",disc:["SOG","PECOS"],date:"30 décembre 2026",
+ facts:"La filière cacao est confrontée à plusieurs défis simultanés : volatilité des prix, vulnérabilité climatique et nouvelles exigences de traçabilité liées à la lutte contre la déforestation. Le prix bord champ annoncé pour la campagne 2026-2027 a fortement baissé par rapport à la campagne précédente selon les informations de presse disponibles. Les exportateurs vers l'Union européenne doivent désormais démontrer la conformité aux règles de lutte contre la déforestation, avec un calendrier différencié selon la taille des entreprises.",
+ problem:"Comment concilier la protection des revenus des producteurs, la compétitivité de la filière et la préservation du patrimoine forestier ?",
+ sog:{thesis:["La durabilité environnementale peut renforcer la valeur et l'accès aux marchés du cacao ivoirien.","La traçabilité et l'agroforesterie peuvent améliorer la qualité, la réputation et la résilience de la production."],anti:["Les coûts de conformité, la complexité administrative et les outils numériques peuvent exclure les petits producteurs.","Les exigences environnementales, si elles ne sont pas accompagnées, risquent d'accroître les charges et de fragiliser les revenus."],synth:["La transition doit être progressive, financée et inclusive : accompagnement des coopératives, sécurisation foncière, formation numérique et transparence des primes.","L'État, les acheteurs et les organisations de producteurs doivent partager les coûts et les bénéfices de la transition."]},
+ pecos:{axes:[["Diagnostic économique","Dépendance à une matière première exportée, exposition aux cours mondiaux et aux normes des marchés de destination."],["Diagnostic social","Revenus agricoles instables, accès inégal à l'information, aux financements et aux services d'encadrement."],["Dimension environnementale","Déforestation historique, pression climatique, besoin d'agroforesterie et de pratiques adaptées aux terroirs."],["Politiques publiques et solutions","Traçabilité accessible, conseil agricole, recherche variétale, diversification des revenus, contrôle des primes et mécanismes de stabilisation."]]},
+ sources:[["Le Monde — nouvelles règles européennes et traçabilité du cacao, 30 décembre 2026","https://www.lemonde.fr/afrique/article/2026/12/30/en-cote-d-ivoire-la-filiere-cacao-sommee-de-s-adapter-aux-normes-europeennes-contre-la-deforestation_6826571_3212.html"],["Le Monde — labels et rémunération des planteurs, 29 décembre 2026","https://www.lemonde.fr/afrique/article/2026/12/29/en-cote-d-ivoire-derriere-le-cacao-labellise-une-grande-confusion_6826238_3212.html"],["Le Monde — cacao et changement climatique, 28 décembre 2026","https://www.lemonde.fr/afrique/article/2026/12/28/en-cote-d-ivoire-premier-pays-producteur-au-monde-l-avenir-du-cacao-menace-par-le-rechauffement-climatique_6826053_3212.html"]]
+},
+{
+ id:"budget",title:"Budget 2027 : financer le développement sans fragiliser les équilibres publics",region:"Côte d’Ivoire",disc:["PECOS","SOG"],date:"10–30 décembre 2026",
+ facts:"Le budget de l'État ivoirien pour 2027 est annoncé à 18 466,1 milliards de FCFA, en hausse de 6,4 % par rapport à 2026. Les hypothèses gouvernementales mentionnent une croissance de 6,6 % et un déficit budgétaire projeté à 3,5 % du PIB. Le budget s'inscrit dans le PND 2026-2030 et prévoit notamment le démarrage d'un fonds souverain.",
+ problem:"Dans quelle mesure l'accroissement du budget public peut-il accélérer le développement tout en préservant la soutenabilité des finances publiques ?",
+ sog:{thesis:["Un budget ambitieux peut financer les infrastructures, l'éducation, la santé et les investissements nécessaires à la transformation économique.","La programmation pluriannuelle peut donner de la visibilité aux acteurs économiques et territoriaux."],anti:["L'augmentation des dépenses ne garantit pas à elle seule leur efficacité ni leur répartition équitable.","L'endettement, les chocs extérieurs et les recettes volatiles peuvent réduire les marges de manœuvre de l'État."],synth:["La performance budgétaire doit être appréciée par les résultats concrets : qualité des services, emplois, réduction des inégalités et efficacité des investissements.","Renforcer la mobilisation des recettes, l'évaluation des programmes, la transparence et la maîtrise des risques est essentiel."]},
+ pecos:{axes:[["Contenu et objectifs","Priorités du PND 2026-2030, investissements publics, services sociaux et transformation productive."],["Atouts attendus","Effet d'entraînement sur l'activité, infrastructures, amélioration du capital humain et soutien à l'investissement privé."],["Contraintes et risques","Service de la dette, recettes fiscales, chocs de matières premières, qualité d'exécution et disparités territoriales."],["Conditions de réussite","Sélection rigoureuse des projets, suivi-évaluation, transparence des marchés, élargissement de l'assiette fiscale et mesure des impacts."]]},
+ sources:[["Portail officiel du Gouvernement — budget 2027 et hypothèses macroéconomiques","https://www.gouv.ci/publications/conseils-des-ministres/3415"],["Abidjan.net — adoption du budget 2027 au Sénat, 10 décembre 2026","https://news.abidjan.net/chiffres-cles/2-economie/3847-le-senat-ivoirien-a-adopte-a-lunanimite"],["Ministère du Plan — priorités du PND et budget 2027","https://www.plan.gouv.ci/actualite/communique-de-presse-1066"]]
+},
+{
+ id:"emploi",title:"Emploi des jeunes : croissance économique et insertion professionnelle",region:"Côte d’Ivoire",disc:["PECOS","SOG"],date:"T3 2026",
+ facts:"Selon le bulletin de l'ANStat consacré au troisième trimestre 2026, 13,7 millions de personnes occupent un emploi et le taux de chômage au sens du BIT (SU1) est de 4,3 %, contre 4,7 % un an auparavant. Le taux combiné SU3, qui inclut la main-d'œuvre potentielle, est de 11,4 %. Ces indicateurs ne décrivent pas à eux seuls la qualité des emplois, le sous-emploi ou la stabilité des revenus.",
+ problem:"La croissance économique se traduit-elle automatiquement par des emplois décents et accessibles aux jeunes ?",
+ sog:{thesis:["La croissance et l'investissement peuvent créer des emplois directs et indirects.","La formation, l'entrepreneuriat et les infrastructures améliorent l'employabilité et l'accès aux activités productives."],anti:["Une croissance concentrée dans des secteurs peu intensifs en main-d'œuvre peut produire peu d'emplois accessibles.","L'inadéquation entre formation et besoins des entreprises, l'informalité et les inégalités territoriales freinent l'insertion."],synth:["Il faut relier politique industrielle, formation professionnelle, apprentissage, accompagnement des PME et protection sociale.","L'évaluation doit suivre non seulement le nombre d'emplois mais aussi leur qualité, leur productivité et leur durabilité."]},
+ pecos:{axes:[["Mesurer le phénomène","Distinguer chômage BIT, sous-emploi, main-d'œuvre potentielle, informalité et qualité de l'emploi."],["Causes structurelles","Croissance démographique, compétences, faible transformation locale, accès au financement et disparités territoriales."],["Conséquences","Précarité, vulnérabilité des ménages, perte de capital humain et tensions sociales."],["Réponses publiques","Formation liée aux besoins, alternance, soutien aux PME, infrastructures, entrepreneuriat accompagné et statistiques de suivi."]]},
+ sources:[["ANStat — Bulletin trimestriel du marché du travail, troisième trimestre 2026","https://www.anstat.ci/assets/publications/files/File_val_indicateur_20261214200832_789b4243e3277653.pdf"],["Gouvernement — financement du Programme Investissement privé et Emplois productifs","https://www.gouv.ci/actualite/amelioration-continue-du-climat-des-affaires-1967-milliards-fcfa-pour-booster-linvestissement-prive-et-lemploi-9446"],["Banque mondiale — perspectives Afrique subsaharienne, octobre 2026","https://www.banquemondiale.org/fr/news/press-release/2026/10/06/economic-growth-in-sub-saharan-africa-gains-momentum-despite-global-uncertainty"]]
+},
+{
+ id:"afrique",title:"Afrique : croissance, dette et capacité à financer le développement",region:"Afrique",disc:["PECOS","SOG"],date:"Octobre–décembre 2026",
+ facts:"La Banque mondiale estimait en octobre 2026 que la croissance de l'Afrique subsaharienne pourrait atteindre 4,3 % en 2026. Elle soulignait aussi les pressions liées à l'inflation, au service de la dette, au recul de l'aide et aux besoins d'investissement dans les compétences et les infrastructures. Les moyennes régionales masquent des situations nationales très différentes.",
+ problem:"Comment les États africains peuvent-ils transformer la croissance en développement inclusif malgré les contraintes de financement ?",
+ sog:{thesis:["La croissance offre des ressources et des opportunités pour financer les services publics et les infrastructures.","L'intégration régionale et les chaînes de valeur peuvent élargir les marchés et soutenir la transformation productive."],anti:["Le poids du service de la dette réduit les marges budgétaires et peut évincer les dépenses sociales et productives.","La croissance peut rester inégalement répartie et dépendante des matières premières."],synth:["La priorité est une croissance transformante : diversification, fiscalité plus efficace, investissements dans le capital humain et coopération régionale.","Les financements doivent être évalués selon leur coût, leur impact productif et leur contribution aux générations futures."]},
+ pecos:{axes:[["Contexte macroéconomique","Croissance régionale positive mais hétérogène, inflation et vulnérabilité aux chocs extérieurs."],["Contrainte budgétaire","Service de la dette, accès au financement, recettes publiques et recul relatif de certains financements extérieurs."],["Enjeux sociaux","Éducation, santé, emploi des jeunes, accès à l'énergie et réduction des inégalités."],["Leviers d'action","Mobilisation des ressources domestiques, transformation locale, intégration commerciale, gouvernance et investissements ciblés."]]},
+ sources:[["Banque mondiale — croissance en Afrique subsaharienne, 6 octobre 2026","https://www.banquemondiale.org/fr/news/press-release/2026/10/06/economic-growth-in-sub-saharan-africa-gains-momentum-despite-global-uncertainty"],["OP2A — veille économique africaine, 4 décembre 2026","https://op2a.org/actualites/veille-economique-n17-edition-du-vendredi-4-decembre-2026"],["BAD — rétrospective 2026","https://www.afdb.org/fr/section/retrospective-2026-99579"]]
+},
+{
+ id:"ia",title:"Intelligence artificielle : progrès technique, emploi et responsabilité humaine",region:"Monde",disc:["SOG","PECOS"],date:"Décembre 2026",
+ facts:"En décembre 2026, les débats internationaux portent à la fois sur les gains de productivité liés à l'IA, les risques de cybersécurité, la fiabilité des systèmes autonomes et les divergences sur la régulation. La CNUCED relève une forte progression des échanges de serveurs d'IA et de semi-conducteurs, tandis que les institutions internationales soulignent les risques de concentration et d'inégalités d'accès.",
+ problem:"Le progrès de l'intelligence artificielle constitue-t-il nécessairement un progrès pour l'humanité ?",
+ sog:{thesis:["L'IA peut améliorer la productivité, accélérer la recherche, soutenir l'accès au savoir et optimiser certains services publics.","Elle peut aider à traiter des problèmes complexes lorsque les usages sont encadrés et évalués."],anti:["L'automatisation peut fragiliser certains emplois et renforcer les écarts entre travailleurs qualifiés et non qualifiés.","Les biais, la désinformation, la surveillance et les défaillances de systèmes autonomes menacent les libertés et la confiance."],synth:["Le progrès technique doit être subordonné à des finalités humaines : dignité, justice, sécurité, transparence et responsabilité.","L'éducation, la formation continue, l'accès équitable et une gouvernance proportionnée sont nécessaires pour partager les bénéfices."]},
+ pecos:{axes:[["Effets économiques","Productivité, nouveaux métiers, investissements numériques et concentration de la valeur."],["Effets sociaux","Transformation des compétences, accès inégal aux outils, risques de substitution et fracture numérique."],["Risques et régulation","Protection des données, cybersécurité, biais, responsabilité des décisions automatisées."],["Politiques d'adaptation","Formation, infrastructures numériques, recherche locale, audit des systèmes et règles adaptées aux risques."]]},
+ sources:[["CNUCED — Mise à jour sur le commerce mondial, décembre 2026","https://unctad.org/fr/publication/global-trade-update-december-2026"],["OCDE — Perspectives économiques, 4 décembre 2026","https://www.oecd.org/fr/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html"],["IFRI — Tech, IA et géopolitique : le tournant de 2026","https://www.ifri.org/fr/audio-le-monde-selon-lifri/tech-ia-et-geopolitique-le-tournant-de-2026"]]
+},
+{
+ id:"energie",title:"Sécurité énergétique et transition écologique : un équilibre à construire",region:"Monde",disc:["PECOS","SOG"],date:"Décembre 2026",
+ facts:"Les tensions sur les approvisionnements énergétiques et les coûts de l'énergie ont remis la sécurité énergétique au centre des débats. L'Agence internationale de l'énergie décrit en 2026 un choc majeur affectant les flux énergétiques mondiaux. Pour les pays africains, le défi consiste à élargir l'accès à l'énergie tout en développant des systèmes plus résilients et moins vulnérables.",
+ problem:"La transition énergétique peut-elle garantir simultanément sécurité d'approvisionnement, compétitivité et justice sociale ?",
+ sog:{thesis:["La diversification énergétique et les renouvelables peuvent réduire la dépendance aux combustibles importés et améliorer la résilience.","L'innovation énergétique peut créer des activités nouvelles et réduire certaines pollutions."],anti:["Les investissements initiaux, l'intermittence et les besoins en réseaux peuvent peser sur les budgets et les prix à court terme.","Une transition mal planifiée peut fragiliser les ménages vulnérables et les secteurs dépendants des énergies fossiles."],synth:["Une transition juste combine diversification du mix, investissements dans les réseaux, efficacité énergétique, stockage et protection ciblée des ménages.","Le rythme et les instruments doivent tenir compte des ressources, des besoins d'accès et des capacités de chaque pays."]},
+ pecos:{axes:[["Enjeux économiques","Prix, importations, compétitivité industrielle, investissements et sécurité d'approvisionnement."],["Enjeux sociaux","Accès universel, coût pour les ménages, emplois et reconversion des compétences."],["Enjeux environnementaux","Émissions, pollution locale, résilience climatique et exploitation des ressources."],["Politiques publiques","Mix énergétique, réseaux, interconnexions, efficacité énergétique, financement et régulation."]]},
+ sources:[["Agence internationale de l'énergie — World Energy Outlook 2026","https://www.iea.org/reports/world-energy-outlook-2026/executive-summary?language=fr"],["Présidence ivoirienne — projets énergétiques et biomasse, 16 décembre 2026","https://www.presidence.ci/communiques-ministres/communique-du-conseil-des-ministres-du-mercredi-16-decembre-2026/"],["OCDE — choc énergétique et perspectives mondiales, décembre 2026","https://www.oecd.org/fr/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html"]]
+}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),d=document.getElementById('discipline').value,r=document.getElementById('region').value;
+ const filtered=data.filter(t=>(d==='all'||t.disc.includes(d))&&(r==='all'||t.region===r)&&(t.title+' '+t.facts+' '+t.problem+' '+t.region).toLowerCase().includes(q));
+ document.getElementById('count').textContent=filtered.length+' dossier(s)';
+ document.getElementById('topics').innerHTML=filtered.map(t=>`
+ <details class="topic" id="topic-${t.id}"><summary><div><div>${t.disc.map(x=>`<span class="tag ${x.toLowerCase()}">${x}</span>`).join('')}<span class="tag">${esc(t.region)}</span></div><h3>${esc(t.title)}</h3></div><span class="meta">${esc(t.date)}　＋</span></summary>
+ <div class="topic-body"><h4>1. Les faits à retenir</h4><p>${esc(t.facts)}</p><h4>2. Problématique possible</h4><p><b>${esc(t.problem)}</b></p>
+ <h4>3. Traitement SOG — thèse, antithèse et synthèse</h4>
+ <div class="columns">
+ <div class="argument"><h5>Thèse — arguments favorables</h5><ul>${t.sog.thesis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="argument anti"><h5>Antithèse — limites et contradictions</h5><ul>${t.sog.anti.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="argument synth"><h5>Synthèse — dépassement</h5><ul>${t.sog.synth.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ <h4>4. Traitement PECOS — analyse en plusieurs dimensions</h4>
+ <div class="columns">${t.pecos.axes.map((a,i)=>`<div class="argument"><h5>${i+1}. ${esc(a[0])}</h5><p>${esc(a[1])}</p></div>`).join('')}</div>
+ <h4>5. Sources documentaires</h4><ul class="sources">${t.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
+ <p class="small">Piste pédagogique : adapte le plan au libellé exact du sujet. Les arguments sont des axes de réflexion, pas des affirmations à recopier sans vérification.</p><button class="btn topic-ai" data-topic="${t.id}">Traiter ce dossier avec l’IA</button></div></details>`).join('')||'<p class="card">Aucun dossier ne correspond à cette recherche.</p>';
+}
+['search','discipline','region'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+
+
+function buildAIPrompt(subject, discipline, region, level, context=""){
+ const sog = `Applique la méthodologie SOG du support ENA 2027 : analyse précise des termes et de la consigne, reformulation, problématique, recherche et classement des idées, plan adapté à la nature du sujet (dialectique, inventaire, commentaire-discussion, étude ou confrontation de notions, causes-conséquences-solutions), puis introduction, développement structuré, transitions et conclusion. N'impose pas automatiquement le plan thèse-antithèse-synthèse : justifie le plan choisi. Si le sujet appelle une discussion, construis une thèse argumentée, une antithèse réelle et une synthèse qui dépasse l'opposition.`;
+ const pecos = `Applique la méthodologie PECOS du support ENA 2026 : délimitation exacte du sujet, définition des concepts, contextualisation économique et sociale, mobilisation de données empiriques datées et vérifiables, explication des mécanismes, diagnostic des causes et conséquences, confrontation des approches et propositions de politiques publiques réalistes. Choisis un plan analytique, comparatif ou de discussion selon le libellé. N'utilise thèse-antithèse-synthèse que si le sujet pose véritablement une controverse. Distingue faits, interprétations et recommandations.`;
+ return `Tu es un enseignant expérimenté préparant un candidat au concours de l'ENA de Côte d'Ivoire.\n\nMATIÈRE : ${discipline}\nZONE : ${region}\nNIVEAU : ${level}\nSUJET EXACT : ${subject}\n${context ? "\nDOSSIER D'ACTUALITÉ À EXPLOITER :\n"+context+"\n" : ""}\nMÉTHODOLOGIE OBLIGATOIRE :\n${discipline==="SOG"?sog:pecos}\n\nPRODUIS UN TRAITEMENT COMPLET ET PÉDAGOGIQUE DANS CET ORDRE :\n1. Compréhension du sujet : termes clés, consigne, limites et pièges.\n2. Reformulation et intérêt du sujet.\n3. Problématique centrale et questions secondaires.\n4. Actualité pertinente en ${region} : faits récents, dates, acteurs, chiffres et sources fiables. Recherche sur le Web si disponible. N'invente jamais une donnée ni une référence ; signale clairement ce qui reste à vérifier.\n5. Réservoir d'idées et d'arguments : pour chaque argument, donne idée, explication, exemple précis et lien avec le sujet.\n6. Choix du plan : annonce le type de plan et justifie-le par la consigne.\n7. Plan détaillé avec parties, sous-parties, arguments et illustrations.\n8. Introduction entièrement rédigée : amorce pertinente, présentation du sujet, problématique et annonce du plan.\n9. Développement rédigé avec transitions et démonstration progressive.\n10. Conclusion : bilan qui répond à la problématique et ouverture pertinente.\n11. Conseils du correcteur : erreurs à éviter, notions à maîtriser et critères d'une excellente copie.\n\nEXIGENCE : rédaction claire, rigoureuse, nuancée, niveau concours ENA. Ne récite pas des généralités. Explique les notions difficiles. Ne fabrique pas de citations ou de statistiques.`;
+}
+document.getElementById('generateAI').addEventListener('click',()=>{
+ const subject=document.getElementById('aiSubject').value.trim();
+ if(!subject){document.getElementById('aiStatus').textContent="Saisis d'abord le sujet exact à traiter.";return;}
+ const prompt=buildAIPrompt(subject,document.getElementById('aiDiscipline').value,document.getElementById('aiRegion').value,document.getElementById('aiDepth').value);
+ document.getElementById('aiPrompt').value=prompt;
+ document.getElementById('copyAI').disabled=false;
+ document.getElementById('aiStatus').textContent="Consigne prête. Copie-la, puis colle-la dans ChatGPT pour obtenir le traitement complet.";
+});
+document.getElementById('copyAI').addEventListener('click',async()=>{
+ const box=document.getElementById('aiPrompt');
+ try{await navigator.clipboard.writeText(box.value);document.getElementById('aiStatus').textContent="Instructions copiées. Ouvre ChatGPT et colle-les dans la conversation.";}
+ catch(e){box.select();document.getElementById('aiStatus').textContent="Sélectionne le texte ci-dessus et copie-le manuellement.";}
+});
+document.addEventListener('click',e=>{
+ const button=e.target.closest('.topic-ai');
+ if(!button)return;
+ const topic=data.find(x=>x.id===button.dataset.topic);
+ if(!topic)return;
+ const discipline=topic.disc.includes("SOG")?"SOG":"PECOS";
+ const context=`${topic.facts}\nProblématique indicative : ${topic.problem}\nAxes SOG : ${[...topic.sog.thesis,...topic.sog.anti,...topic.sog.synth].join(" | ")}\nAxes PECOS : ${topic.pecos.axes.map(a=>a.join(" : ")).join(" | ")}\nSources proposées : ${topic.sources.map(s=>s[0]+" — "+s[1]).join(" ; ")}`;
+ document.getElementById('aiSubject').value=topic.title;
+ document.getElementById('aiDiscipline').value=discipline;
+ document.getElementById('aiRegion').value=topic.region;
+ document.getElementById('aiPrompt').value=buildAIPrompt(topic.title,discipline,topic.region,"Approfondi — préparation concours ENA",context);
+ document.getElementById('copyAI').disabled=false;
+ document.getElementById('aiStatus').textContent="Dossier chargé dans le traitement IA. Copie les instructions puis colle-les dans ChatGPT.";
+ document.getElementById('assistant-ia').scrollIntoView({behavior:'smooth'});
+});
+
+const guides={
+ cacao:`<h3>Éléments de correction — SOG</h3><p><b>Problématique :</b> comment concilier activité économique, préservation des ressources naturelles et responsabilité envers les générations futures ?</p><p><b>I. Thèse :</b> la protection de l'environnement est une condition de la durabilité de la production, de la santé et de l'accès aux marchés. <b>II. Antithèse :</b> les exigences écologiques peuvent engendrer des coûts, des contraintes et des exclusions lorsqu'elles sont imposées sans accompagnement. <b>III. Synthèse :</b> organiser une transition juste, progressive et financée, associant producteurs, entreprises et pouvoirs publics.</p><p>Veille à ne pas transformer la synthèse en simple résumé : elle doit proposer un dépassement concret.</p>`,
+ emploi:`<h3>Éléments de correction — PECOS</h3><p>Le sujet est une question de discussion. Tu peux confronter les effets attendus de l'investissement privé à ses limites, puis proposer les conditions d'une création d'emplois inclusive.</p><p><b>I. Apports :</b> création d'activités, investissements, productivité et emplois directs/indirects. <b>II. Limites :</b> inadéquation des compétences, concentration sectorielle, informalité, disparités territoriales. <b>III. Conditions :</b> formation, infrastructures, financement des PME, dialogue avec les entreprises, suivi de la qualité des emplois.</p><p>Mobilise les indicateurs ANStat en précisant leur définition et leur période ; le taux de chômage BIT ne mesure pas à lui seul le sous-emploi.</p>`,
+ ia:`<h3>Éléments de correction — SOG</h3><p><b>I. Thèse :</b> l'IA accroît les capacités humaines et peut améliorer la production, la connaissance et les services. <b>II. Antithèse :</b> elle crée des risques sur l'emploi, la vie privée, la sécurité et l'autonomie de jugement. <b>III. Synthèse :</b> le progrès n'est véritable que s'il demeure gouverné par des valeurs humaines, un accès équitable, l'éducation et la responsabilité.</p><p>Évite les positions absolues : illustre chaque argument par un usage ou un risque concret.</p>`
+};
+document.getElementById('showGuide').addEventListener('click',()=>{
+ const key=document.getElementById('exercise').value,el=document.getElementById('guide');
+ el.innerHTML=guides[key];el.classList.remove('hide');el.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body></html>
